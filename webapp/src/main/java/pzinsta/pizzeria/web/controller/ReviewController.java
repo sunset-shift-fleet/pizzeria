@@ -109,8 +109,7 @@ public class ReviewController {
     }
 
     private List<File> processImages(ReviewForm reviewForm) {
-        return reviewForm.getImages().stream().map(this::saveImage).filter(Optional::isPresent)
-                    .map(Optional::get).collect(Collectors.toList());
+        return reviewForm.getImages().stream().map(this::saveImage).flatMap(Optional::stream).collect(Collectors.toList());
     }
 
     private Optional<File> saveImage(MultipartFile multipartFile) {
