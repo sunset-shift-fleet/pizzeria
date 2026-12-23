@@ -5,7 +5,7 @@ addons:
   sonarcloud:
     organization: "pzinsta-github"
 jdk:
-  - oraclejdk8
+  - openjdk17
 script:
   - mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent package sonar:sonar
 cache:
