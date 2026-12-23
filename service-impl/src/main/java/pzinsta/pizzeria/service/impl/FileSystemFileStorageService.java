@@ -9,7 +9,7 @@ import pzinsta.pizzeria.dao.FileDAO;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.Paths;
 
 @Service
 @Profile("default")
@@ -25,12 +25,12 @@ public class FileSystemFileStorageService extends AbstractDaoFileStorageService 
 
     @Override
     protected void saveFileContent(InputStream inputStream, String name, String contentType) throws IOException {
-        Files.copy(inputStream, Path.of(directory, name));
+        Files.copy(inputStream, Paths.get(directory, name));
     }
 
     @Override
     public InputStream getFileAsInputStream(String name) throws IOException {
-        return Files.newInputStream(Path.of(directory, name));
+        return Files.newInputStream(Paths.get(directory, name));
     }
 
     public String getDirectory() {
